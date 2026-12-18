@@ -98,23 +98,17 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 ## Réponses aux questions de réflexion
 
 ### Niveau 1
+### Niveau 1
 
-1. **Pourquoi ne pas compter seulement sur les contrôles du navigateur ?**
-   Les contrôles du navigateur (champ « nombre », champ « date ») s'exécutent chez le client : on peut les contourner en désactivant JavaScript, en modifiant la page, ou en envoyant directement une requête HTTP (avec `curl` par exemple). Le serveur reçoit alors n'importe quelle valeur (« abc », « 10/04/2026 »). Seul le contrôle en PHP, côté serveur, garantit qu'aucune mauvaise réservation n'est enregistrée dans la base. Les champs sont d'ailleurs en texte libre dans ce TP pour que ces valeurs fausses puissent être essayées.
-
+1. Les contrôles du navigateur (champ « nombre », champ « date ») peuvent être contournés : l'utilisateur peut modifier la page, ou envoyer une requête sans passer par le formulaire. Ici les champs sont en texte libre, donc seul le PHP garantit que les données sont correctes avant l'enregistrement.
 2. **Où les réservations annulées sont-elles exclues, et que verrait Mme Hanta si on l'oubliait ?**
    Cette règle est appliquée dans `Disponibilite::couvertsReserves()` (fichier `src/Disponibilite.php`), par la condition `statut = 'confirmee'` dans la requête qui additionne les couverts d'un jour. Si on l'oubliait, les places d'une réservation annulée resteraient comptées comme occupées. Par exemple, le 2026-03-10, l'annulée n° 4 (50 couverts) s'ajouterait aux 80 couverts du Collège : la demande de 40 couverts du cas N1-22, qui doit être acceptée (80 + 40 = 120), serait refusée à tort. Mme Hanta verrait des refus « R4 : plus assez de places » alors que la cuisine a des places libres.
+3. L'ordre fixe rend le message d'erreur prévisible : un seul refus s'affiche, toujours le même pour la même saisie. Exemple : couverts `abc` et date `2026-02-30` : R1 est refusé en premier, donc le message affiché est `R1 :`.
 
-3. **Pourquoi vérifier les règles dans un ordre fixe ?**
-   Un ordre fixe rend le résultat prévisible : le premier refus s'affiche seul, et les mêmes saisies donnent toujours le même message. Il est aussi nécessaire techniquement : R3 et R4 utilisent des dates et des nombres, qui ne sont fiables que si R1 et R2 ont déjà validé le format. Exemple de saisie qui viole deux règles : couverts « abc » avec un début le 2026-03-02. Elle viole R1 (couverts non numériques) et R3 (début le jour même). Seul « R1 : ... » s'affiche, car R1 est contrôlée en premier.
 
 ### Niveau 2
 
-1. **Pourquoi garder l'argent en entiers (Ariary) plutôt qu'en nombres à virgule ?**
-   Les nombres à virgule (flottants) sont stockés en binaire et la plupart des décimaux n'ont pas de représentation exacte. En PHP, `0.1 + 0.2 == 0.3` donne `false`, car `0.1 + 0.2` vaut `0.30000000000000004`. Avec de l'argent, ces petits écarts produiraient des montants faux d'un Ariary ou des comparaisons ratées. Avec des entiers et `intdiv`, les calculs sont exacts. En plus, l'Ariary n'a pas de petite monnaie dans ce TP, et l'arrondi à la centaine se fait avec des entiers : `intdiv($montant + 99, 100) * 100`.
+1. 
 
-2. **Pourquoi marquer la réservation « annulée » plutôt que de supprimer la ligne ?**
-   Le statut `annulee` garde l'historique. Avec une suppression, on perdrait par exemple : (1) la date d'annulation et le montant remboursé (`date_annulation`, `remboursement`), donc la preuve de ce qui a été rendu au client ; (2) le montant d'origine et les informations de la réservation (client, menu, dates, couverts), donc on ne pourrait plus répondre à un client qui conteste ou faire des statistiques. Le numéro de la réservation disparaîtrait aussi : une nouvelle demande d'annulation donnerait « numéro inconnu » au lieu de « déjà annulée ».
-
-3. **Pourquoi passer la date du jour en paramètre plutôt que de lire l'horloge du serveur ?**
-   Premier avantage : les tests sont reproductibles. Les jeux d'essai donnent le même résultat quel que soit le jour où on les passe (tous utilisent `2026-03-02`). Deuxième avantage : on peut tester les cas limites (écart de 2, 3, 7 jours, début le jour même) et simuler une autre date (cas N2-14 avec `2026-03-06`) sans changer l'horloge de l'ordinateur ni attendre. Le code est aussi plus facile à relire : il ne dépend d'aucun état caché.
+2. 
+3. 

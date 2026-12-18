@@ -12,8 +12,8 @@
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18 | T2 : validation R1 et R2 (src/Validation.php) | <hash> | à compléter après T1 | à compléter |
-| | T1 : route POST /reserver | | | |
+| 2026-12-18 | T2 : validation R1 et R2 (src/Validation.php) | ada63c0  | à compléter après T1 | à compléter |
+| 2026-12-18 | T1 : route POST /reserver (public/index.php) | c5e1172 | N1-01 à N1-14 (ceux que vous avez vraiment passés) | à compléter après relecture de Mickael |
 
 ## Difficultés rencontrées
 
