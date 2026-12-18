@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A |RAZAFITSALAMA FITAHIANTSOA FABIEN | ETU005035 |fabienrazafitsalama-ops |
+| Étudiant B | RASAMOELSON MICKAEL| ETU004940 | mikaeloooo|
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/mikaeloooo/cantine-s3-RASAMOELSON-RAZAFITSALAMA.git
 
 ---
 
