@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | 2026-12-18 | T2 : validation R1 et R2 (src/Validation.php) | ada63c0  | à compléter après T1 | à compléter |
 | 2026-12-18 | T1 : route POST /reserver (public/index.php) | c5e1172 | N1-01 à N1-14 (ceux que vous avez vraiment passés) | à compléter après relecture de Mickael |
-
+| 2026-12-18 | T6 : route `POST /annuler/@id` (R8) |  | N2-10 à N2-19 | à compléter après relecture de Mickael |
 ## Difficultés rencontrées
 
 (Un problème, la cause trouvée, la solution.)

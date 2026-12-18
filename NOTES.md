@@ -110,5 +110,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 1. 
 
-2. 
+2. - R8 est dans la route `POST /annuler/@id` (`public/index.php`). Elle ne supprime rien : elle passe le statut à `annulee` et enregistre la date d'annulation et le remboursement.
+
 3. 
