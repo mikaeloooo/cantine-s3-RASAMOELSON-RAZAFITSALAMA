@@ -9,12 +9,9 @@
 
 ## Usages de l'IA
 
-Une ligne par demande.
-
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 | 2026-12-18 | Claude | Aide pour structurer T2 (validation R1 et R2) | Modifiée : j'ai gardé la structure en deux fonctions. J'ai ajouté trim() sur le nombre de couverts, car " 20" était refusé alors qu'il est raisonnable de l'accepter. | php -l sans erreur. Testé dans le formulaire N1-01 à N1-14 : tous conformes au résultat attendu. N1-09 et N1-14 enregistrés dans la liste.||
 
 ## Bilan personnel
 
